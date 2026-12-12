@@ -1,0 +1,74 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: neoned-app
+  labels:
+    app: neoned
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: neoned
+  template:
+    metadata:
+      labels:
+        app: neoned
+    spec:
+      containers:
+        - name: app
+          image: ghcr.io/emerikaji/neoned@PLACEHOLDER_DIGEST
+          ports:
+            - containerPort: 3000
+          resources:
+            requests:
+              memory: "128Mi"
+              cpu: "100m"
+            limits:
+              memory: "128Mi"
+              cpu: "100m"
+          env:
+            - name: PRODUCTION
+              value: "false"
+            - name: SIRI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: neoned-secret
+                  key: SIRI_API_KEY
+            - name: GTFSRT_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: neoned-secret
+                  key: GTFSRT_API_KEY
+          startupProbe:
+            httpGet:
+              path: /health/live
+              port: 3000
+            periodSeconds: 5
+            failureThreshold: 2
+          livenessProbe:
+            httpGet:
+              path: /health/live
+              port: 3000
+            periodSeconds: 20
+            timeoutSeconds: 2
+            failureThreshold: 2
+          readinessProbe:
+            httpGet:
+              path: /health/ready
+              port: 3000
+            periodSeconds: 10
+            timeoutSeconds: 2
+            failureThreshold: 2
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: neoned-service
+spec:
+  selector:
+    app: neoned
+  ports:
+    - protocol: TCP
+      port: 3000
+      targetPort: 3000
+  type: ClusterIP
