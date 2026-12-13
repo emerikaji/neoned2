@@ -1,31 +1,13 @@
 package naolib
 
-import (
-	"os"
-
-	"github.com/joho/godotenv"
-)
-
 const (
-	PRODUCTION_URL = "https://api.okina.fr"
-	STAGING_URL    = "https://api.staging.okina.fr"
+	ProductionUrl = "https://api.okina.fr"
+	StagingUrl    = "https://api.staging.okina.fr"
 )
 
-var BaseUrl string = STAGING_URL
+var BaseUrl = StagingUrl
 var SiriApiKey string
 var GtfsApiKey string
-
-func init() {
-	if err := godotenv.Load(); err != nil {
-		panic(err)
-	}
-
-	if os.Getenv("PRODUCTION") == "true" {
-		BaseUrl = PRODUCTION_URL
-	}
-	SiriApiKey = os.Getenv("SIRI_API_KEY")
-	GtfsApiKey = os.Getenv("GTFSRT_API_KEY")
-}
 
 type SiriResponse struct {
 	Siri struct {

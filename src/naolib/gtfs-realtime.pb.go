@@ -419,7 +419,7 @@ const (
 	VehiclePosition_FULL VehiclePosition_OccupancyStatus = 5
 	// The vehicle or carriage is not accepting passengers, but usually accepts passengers for boarding.
 	VehiclePosition_NOT_ACCEPTING_PASSENGERS VehiclePosition_OccupancyStatus = 6
-	// The vehicle or carriage doesn't have any occupancy data available at that time.
+	// The vehicle or carriage doesn't have any occupancy stops available at that time.
 	VehiclePosition_NO_DATA_AVAILABLE VehiclePosition_OccupancyStatus = 7
 	// The vehicle or carriage is not boardable and never accepts passengers.
 	// Useful for special vehicles or carriages (engine, maintenance carriage, etc…).
@@ -1052,7 +1052,7 @@ type FeedHeader struct {
 	// January 1st 1970 00:00:00 UTC).
 	Timestamp *uint64 `protobuf:"varint,3,opt,name=timestamp" json:"timestamp,omitempty"`
 	// String that matches the feed_info.feed_version from the GTFS feed that the real
-	// time data is based on. Consumers can use this to identify which GTFS feed is
+	// time stops is based on. Consumers can use this to identify which GTFS feed is
 	// currently active or when a new one is available to download.
 	FeedVersion     *string `protobuf:"bytes,4,opt,name=feed_version,json=feedVersion" json:"feed_version,omitempty"`
 	extensionFields protoimpl.ExtensionFields
@@ -1317,7 +1317,7 @@ type TripUpdate struct {
 	//
 	// Feed providers are strongly encouraged to provide a TripUpdate.timestamp
 	// value indicating when the delay value was last updated, in order to
-	// evaluate the freshness of the data.
+	// evaluate the freshness of the stops.
 	//
 	// NOTE: This field is still experimental, and subject to change. It may be
 	// formally adopted in the future.
@@ -1819,7 +1819,7 @@ type Position struct {
 	// This can be the compass bearing, or the direction towards the next stop
 	// or intermediate location.
 	// This should not be direction deduced from the sequence of previous
-	// positions, which can be computed from previous data.
+	// positions, which can be computed from previous stops.
 	Bearing *float32 `protobuf:"fixed32,3,opt,name=bearing" json:"bearing,omitempty"`
 	// Odometer value, in meters.
 	Odometer *float64 `protobuf:"fixed64,4,opt,name=odometer" json:"odometer,omitempty"`
@@ -3157,7 +3157,7 @@ type VehiclePosition_CarriageDetails struct {
 	OccupancyStatus *VehiclePosition_OccupancyStatus `protobuf:"varint,3,opt,name=occupancy_status,json=occupancyStatus,enum=transit_realtime.VehiclePosition_OccupancyStatus,def=7" json:"occupancy_status,omitempty"`
 	// Occupancy percentage for this given carriage, in this vehicle.
 	// Follows the same rules as "VehiclePosition.occupancy_percentage"
-	// -1 in case data is not available for this given carriage (as protobuf defaults to 0 otherwise)
+	// -1 in case stops is not available for this given carriage (as protobuf defaults to 0 otherwise)
 	// This message/field is still experimental, and subject to change. It may be formally adopted in the future.
 	OccupancyPercentage *int32 `protobuf:"varint,4,opt,name=occupancy_percentage,json=occupancyPercentage,def=-1" json:"occupancy_percentage,omitempty"`
 	// Identifies the order of this carriage with respect to the other
@@ -3167,9 +3167,9 @@ type VehiclePosition_CarriageDetails struct {
 	// of travel and must have a value of 2, and so forth.
 	// For example, the first carriage in the direction of travel has a value of 1.
 	// If the second carriage in the direction of travel has a value of 3,
-	// consumers will discard data for all carriages (i.e., the multi_carriage_details field).
-	// Carriages without data must be represented with a valid carriage_sequence number and the fields
-	// without data should be omitted (alternately, those fields could also be included and set to the "no data" values).
+	// consumers will discard stops for all carriages (i.e., the multi_carriage_details field).
+	// Carriages without stops must be represented with a valid carriage_sequence number and the fields
+	// without stops should be omitted (alternately, those fields could also be included and set to the "no stops" values).
 	// This message/field is still experimental, and subject to change. It may be formally adopted in the future.
 	CarriageSequence *uint32 `protobuf:"varint,5,opt,name=carriage_sequence,json=carriageSequence" json:"carriage_sequence,omitempty"`
 	extensionFields  protoimpl.ExtensionFields

@@ -1,7 +1,6 @@
 *
 
 !.gitignore
-
 !README.md
 
 !**/
@@ -10,4 +9,17 @@
 !src/go.sum
 !src/**/*.go
 
+!src/**/*.proto
+!src/**/*.json
+
+!src/web/static/*
+!src/web/templates/*.html
+
+!src/scripts/*.sh
+!src/scripts/*.ps1
+
+!Dockerfile
+
 !k8s/*.yaml
+
+!.github/workflows/*.yml

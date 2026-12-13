@@ -5,7 +5,7 @@ metadata:
   labels:
     app: neoned
 spec:
-  replicas: 4
+  replicas: 2
   selector:
     matchLabels:
       app: neoned
@@ -16,7 +16,8 @@ spec:
     spec:
       containers:
         - name: app
-          image: ghcr.io/emerikaji/neoned@PLACEHOLDER_DIGEST
+          image: ghcr.io/emerikaji/neoned:0.1.0
+          imagePullPolicy: Always
           ports:
             - containerPort: 3000
           resources:
@@ -27,6 +28,8 @@ spec:
               memory: "128Mi"
               cpu: "100m"
           env:
+            - name: VALKEY_URL
+              value: "valkey://naolib-valkey:6379"
             - name: PRODUCTION
               value: "false"
             - name: SIRI_API_KEY
