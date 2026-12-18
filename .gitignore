@@ -2,6 +2,7 @@
 
 !.gitignore
 !README.md
+!VERSION
 
 !**/
 
@@ -12,7 +13,7 @@
 !src/**/*.proto
 !src/**/*.json
 
-!src/web/static/*
+!src/server/public/static/*
 !src/web/templates/*.html
 
 !src/scripts/*.sh

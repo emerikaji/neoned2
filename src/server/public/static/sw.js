@@ -24,7 +24,7 @@ self.addEventListener("activate", (event) => {
       )
     )
   );
-  self.clients.claim();
+  void self.clients.claim();
 });
 
 self.addEventListener("fetch", (event) => {
@@ -47,7 +47,7 @@ self.addEventListener("fetch", (event) => {
       return fetch(event.request).then((response) => {
         if (response.ok && url.origin === self.location.origin) {
           const clone = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          void caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
         }
         return response;
       });

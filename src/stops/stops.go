@@ -6,8 +6,6 @@ import (
 	"math"
 	"slices"
 	"strings"
-
-	"github.com/emerikaji/neoned2/naolib"
 )
 
 type Stop struct {
@@ -23,15 +21,6 @@ type Quay struct {
 	Name      string  `json:"Name"`
 	Latitude  float64 `json:"Latitude"`
 	Longitude float64 `json:"Longitude"`
-	Arrivals  []Arrival
-}
-
-type Arrival struct {
-	Line          string
-	Direction     string
-	Destination   string
-	ExpectedTime  string
-	ArrivalStatus string
 }
 
 type Cell struct {
@@ -69,54 +58,4 @@ func init() {
 
 		ByLocation[loc] = append(ByLocation[loc], stop)
 	}
-}
-
-func ExtractArrivals(siriResp *naolib.SiriResponse) (arrivals []Arrival) {
-	if siriResp == nil {
-		return
-	}
-
-	deliveries := siriResp.Siri.ServiceDelivery.StopMonitoringDelivery
-	if len(deliveries) == 0 {
-		return
-	}
-
-	for _, visit := range deliveries[0].MonitoredStopVisit {
-		j := visit.MonitoredVehicleJourney
-
-		line := ""
-		if len(j.PublishedLineName) > 0 && j.PublishedLineName[0].Value != "" {
-			line = j.PublishedLineName[0].Value
-		} else if j.LineRef.Value != "" {
-			line = j.LineRef.Value
-			if idx := strings.LastIndex(line, ":"); idx != -1 && idx+1 < len(line) {
-				line = line[idx+1:]
-			}
-		}
-		if line == "" {
-			line = "?"
-		}
-
-		dest := "Unknown destination"
-		if len(j.MonitoredCall.DestinationDisplay) > 0 && j.MonitoredCall.DestinationDisplay[0].Value != "" {
-			dest = j.MonitoredCall.DestinationDisplay[0].Value
-		} else if len(j.DestinationName) > 0 && j.DestinationName[0].Value != "" {
-			dest = j.DestinationName[0].Value
-		}
-
-		dir := ""
-		if len(j.DirectionName) > 0 {
-			dir = j.DirectionName[0].Value
-		}
-
-		arrivals = append(arrivals, Arrival{
-			Line:          line,
-			Direction:     dir,
-			Destination:   dest,
-			ExpectedTime:  j.MonitoredCall.ExpectedArrivalTime,
-			ArrivalStatus: j.MonitoredCall.ArrivalStatus,
-		})
-	}
-
-	return arrivals
 }
