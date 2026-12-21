@@ -24,7 +24,7 @@
       spec: {
         containers: [{
           name: "app",
-          image: "ghcr.io/emerikaji/neoned:0.1.0",
+          image: "ghcr.io/emerikaji/neoned2:0.1.0",
           imagePullPolicy: "Always",
           ports: [{
             name: "neoned",
